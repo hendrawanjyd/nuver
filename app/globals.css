@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #181818;
+  color: #FCF9F9;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 45s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nuverShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 25%,
+    #292929 50%,
+    #1c1c1c 75%
+  );
+  background-size: 200% 100%;
+  animation: nuverShimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-light {
+  background: linear-gradient(
+    90deg,
+    #e5e3dc 25%,
+    #eeece6 50%,
+    #e5e3dc 75%
+  );
+  background-size: 200% 100%;
+  animation: nuverShimmer 1.6s ease-in-out infinite;
+}
