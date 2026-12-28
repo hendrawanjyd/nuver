@@ -78,11 +78,11 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="beranda"
-      className="relative h-[100svh] w-full overflow-hidden bg-[#181818] text-[#FCF9F9] [contain:layout_paint]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#141414] text-[#FCF9F9] [contain:layout_paint]"
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 skeleton-dark transition-opacity duration-700 ${
+        className={`pointer-events-none absolute inset-0 skeleton-hero transition-opacity duration-700 ${
           isVideoReady ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -106,6 +106,20 @@ export default function HeroSection() {
       />
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181818]/85 via-transparent to-[#181818]/40" />
+
+      <div
+        aria-hidden={isVideoReady}
+        className={`pointer-events-none absolute top-[42%] left-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3.5 transition-opacity duration-500 ${
+          isVideoReady ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <div className="h-[1.5px] w-36 overflow-hidden bg-[#F4F3EF]/15">
+          <div className="hero-loading-bar h-full w-1/3 bg-[#F4F3EF]/80" />
+        </div>
+        <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-[#F4F3EF]/75 whitespace-nowrap">
+          Memuat Visual
+        </p>
+      </div>
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-20 md:px-12 md:pb-24">
         <div className="max-w-xl">

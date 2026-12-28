@@ -60,3 +60,40 @@ body {
   background-size: 200% 100%;
   animation: nuverShimmer 1.6s ease-in-out infinite;
 }
+
+@keyframes nuverHeroShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.skeleton-hero {
+  background: linear-gradient(
+    115deg,
+    #141414 0%,
+    #141414 38%,
+    #2a2a2a 46%,
+    #3d3d3d 50%,
+    #2a2a2a 54%,
+    #141414 62%,
+    #141414 100%
+  );
+  background-size: 300% 100%;
+  animation: nuverHeroShimmer 2.2s ease-in-out infinite;
+}
+
+@keyframes nuverHeroBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.hero-loading-bar {
+  animation: nuverHeroBar 1.5s ease-in-out infinite;
+}
