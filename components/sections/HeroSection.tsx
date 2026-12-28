@@ -9,11 +9,21 @@ export default function HeroSection() {
   const isUserPausedRef = useRef(false);
   const isInViewRef = useRef(true);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isVideoReady, setIsVideoReady] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
     if (!section || !video) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      if (video.readyState >= 2) {
+        setIsVideoReady(true);
+      }
+      if (video.paused && !document.hidden && !isUserPausedRef.current) {
+        video.play().catch(() => {});
+      }
+    });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -43,6 +53,7 @@ export default function HeroSection() {
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
+      window.cancelAnimationFrame(frameId);
       observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
@@ -69,6 +80,13 @@ export default function HeroSection() {
       id="beranda"
       className="relative h-[100svh] w-full overflow-hidden bg-[#181818] text-[#FCF9F9] [contain:layout_paint]"
     >
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 skeleton-dark transition-opacity duration-700 ${
+          isVideoReady ? "opacity-0" : "opacity-100"
+        }`}
+      />
+
       <video
         ref={videoRef}
         src="/assets/hero/herosectionporsche.mp4"
@@ -76,10 +94,15 @@ export default function HeroSection() {
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         disablePictureInPicture
         disableRemotePlayback
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover transform-gpu"
+        onLoadedData={() => setIsVideoReady(true)}
+        onCanPlay={() => setIsVideoReady(true)}
+        onPlaying={() => setIsVideoReady(true)}
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transform-gpu transition-opacity duration-700 ${
+          isVideoReady ? "opacity-100" : "opacity-0"
+        }`}
       />
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181818]/85 via-transparent to-[#181818]/40" />
